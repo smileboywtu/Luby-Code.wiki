@@ -53,9 +53,29 @@ in the python implementation to get you out of the confusion.
 ```
     eliminated: {}
     checks: {}
-     
+    
+    use the dictionary structure to save the source block, why use this data structure? 
+    because the source block may come and decode without source file block order, here 
+    you need to save the block index and the block data.
+
+    what does the checks dictionary save?
+    there the author define a class to hold the check between data package and data block:
+
+                 _____ check(how the package comes from, may be s1, s2, s8 do ^ operation)
+                |
+    CheckNode : |
+                |_____ data package(one block length)
 
     
+    when there comes a package consist of one source block, it will be added to eliminated
+    dictionary, and remove all the checks connected to this source block.
+
+    if comes a package consist of several package, use the eliminated dictionary to remove
+    some checks, then check if some source block can be eliminated, if it does, add the 
+    source block to the eliminated dictionary, if not, just add construct the checkNode with
+    checks and data package and add the checkNode to each node contained in this data package 
+
+    with enough data package and the source can be decoded out.           
 
 ```
 
