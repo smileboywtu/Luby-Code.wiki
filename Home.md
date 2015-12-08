@@ -27,10 +27,36 @@ Encoding Process
 ```
 
 The encoder's work flow is nothing special and easy to understand, there should be something
-you should get it out. how to calculate the CDF array, you may refer to the paper for details.
+you should get it out: how to calculate the CDF array? you may refer to the paper for details.
 
 
 Decoding Process
 ================
+
+The decoding process may not easy as the the encoding process to understand. The confusing part
+is the several data structure use in decoding process, which really confuse people.
+
+```
+   1. waiting until the package which just contain one source block, if not, just save the package 
+      information and continue waiting.
+
+   2. try to eliminate the source graph with certain source block:
+      1) if all the source block can be decode, exist
+      2) if without enough source package, just receive, use the source block do ^ operation with
+         the coming and existing data package, remove the check between source package and source
+         block.
+```
+
+this usually is not enough to make the decode process clear. I will just use the actual data structure
+in the python implementation to get you out of the confusion.
+
+```
+    eliminated: {}
+    checks: {}
+     
+
+    
+
+```
 
 
