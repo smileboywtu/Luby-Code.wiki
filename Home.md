@@ -1,5 +1,5 @@
-Luby Transform Code 
-===================
+Luby Transform Fountain Code 
+============================
 
 This project is a way to get the Luby Transform Code work. you can easy to apply this algorithm 
 in your project or work, but it does not means the encoding and decoding process is easy to 
